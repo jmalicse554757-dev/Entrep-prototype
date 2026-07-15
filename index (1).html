@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SKILLaH - May Skill Ah! Marketplace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- NAVBAR -->
+        <div class="navbar">
+            <div class="navbar-logo">
+                <div class="logo-icon">S</div>
+                <div>SKILLaH</div>
+            </div>
+            <div class="navbar-right">
+                <div class="user-badge" id="userBadge">Not logged in</div>
+                <button class="btn btn-secondary" id="logoutBtn" style="display:none;" onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+        <!-- LOGIN PAGE -->
+        <div class="page active" id="loginPage">
+            <div class="login-container">
+                <div class="login-box">
+                    <div class="login-header">
+                        <div class="login-logo">S</div>
+                        <h1>SKILLaH</h1>
+                        <p>Connect Skills, Build Opportunities</p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="fullName" placeholder="Enter your name">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="email" placeholder="Enter your email">
+                    </div>
+
+                    <div class="form-group">
+                        <label>I am a:</label>
+                        <div class="role-selector">
+                            <div class="role-option selected" data-role="provider" onclick="selectRole('provider', this)">
+                                Service Provider
+                            </div>
+                            <div class="role-option" data-role="client" onclick="selectRole('client', this)">
+                                Client
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="login-btn" onclick="login()">Get Started</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- DASHBOARD PAGE -->
+        <div class="page" id="dashboardPage">
+            <div class="main-content">
+                <div class="page-header">
+                    <h1 id="dashboardTitle">Welcome to SKILLaH</h1>
+                    <p id="dashboardSubtitle">Manage your profile and opportunities</p>
+                </div>
+
+                <div class="tabs">
+                    <button class="tab active" onclick="switchTab('browse')">Browse</button>
+                    <button class="tab" onclick="switchTab('messages')">Messages</button>
+                    <button class="tab" onclick="switchTab('reviews')">Reviews</button>
+                    <button class="tab" onclick="switchTab('profile')">My Profile</button>
+                    <button class="tab" onclick="switchTab('post')">Post Something</button>
+                </div>
+
+                <!-- BROWSE TAB -->
+                <div id="browseTab" style="display: block;">
+                    <div class="search-bar">
+                        <input type="text" id="searchInput" placeholder="Search skills or jobs...">
+                        <button onclick="search()">Search</button>
+                    </div>
+
+                    <h2 style="color: #1a3b5c; margin-bottom: 16px;">Available Service Providers</h2>
+                    <div class="grid" id="providersGrid">
+                        <!-- Populated by JavaScript -->
+                    </div>
+
+                    <h2 style="color: #1a3b5c; margin-bottom: 16px; margin-top: 40px;">Job Requests</h2>
+                    <div class="grid" id="jobsGrid">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- MESSAGES TAB -->
+                <div id="messagesTab" style="display: none;">
+                    <h2 style="color: #1a3b5c; margin-bottom: 20px;">Your Messages</h2>
+                    
+                    <div style="display: grid; grid-template-columns: 250px 1fr; gap: 20px; min-height: 500px;">
+                        <!-- Message List -->
+                        <div style="background: white; border-radius: 8px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+                            <h3 style="color: #1a3b5c; font-size: 14px; font-weight: 600; margin-bottom: 16px;">Conversations</h3>
+                            <div class="message-list-item active" onclick="openChat('Maria Santos')">
+                                <div class="message-avatar">M</div>
+                                <div style="flex: 1; min-width: 0;">
+                                    <div style="color: #1a3b5c; font-weight: 500; font-size: 13px;">Maria Santos</div>
+                                    <div style="color: #999; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Great work on the design...</div>
+                                </div>
+                            </div>
+                            <div class="message-list-item" onclick="openChat('Juan Dela Cruz')">
+                                <div class="message-avatar">J</div>
+                                <div style="flex: 1; min-width: 0;">
+                                    <div style="color: #1a3b5c; font-weight: 500; font-size: 13px;">Juan Dela Cruz</div>
+                                    <div style="color: #999; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">When can you start?</div>
+                                </div>
+                            </div>
+                            <div class="message-list-item" onclick="openChat('Sarah Johnson')">
+                                <div class="message-avatar">S</div>
+                                <div style="flex: 1; min-width: 0;">
+                                    <div style="color: #1a3b5c; font-weight: 500; font-size: 13px;">Sarah Johnson</div>
+                                    <div style="color: #999; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Thank you for your interest!</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chat Window -->
+                        <div style="background: white; border-radius: 8px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: flex; flex-direction: column;">
+                            <div style="border-bottom: 1px solid #e0e0e0; padding-bottom: 16px; margin-bottom: 16px;">
+                                <div style="display: flex; align-items: center; gap: 12px;">
+                                    <div class="card-avatar" id="chatAvatar">M</div>
+                                    <div>
+                                        <div style="color: #1a3b5c; font-weight: 600; font-size: 15px;" id="chatName">Maria Santos</div>
+                                        <div style="color: #999; font-size: 12px;">Graphic Designer</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style="flex: 1; overflow-y: auto; margin-bottom: 16px;" id="chatMessages">
+                                <div style="margin-bottom: 12px;">
+                                    <div style="background: #E8F4F8; color: #1a3b5c; padding: 10px 12px; border-radius: 8px; margin-bottom: 8px; max-width: 70%; font-size: 13px;">
+                                        Hi! I'm interested in your design services. Can you help with my project?
+                                    </div>
+                                </div>
+                                <div style="display: flex; justify-content: flex-end; margin-bottom: 12px;">
+                                    <div style="background: #FFB81C; color: #1a3b5c; padding: 10px 12px; border-radius: 8px; margin-bottom: 8px; max-width: 70%; font-size: 13px;">
+                                        Sure! I'd love to help. What kind of design do you need?
+                                    </div>
+                                </div>
+                                <div style="margin-bottom: 12px;">
+                                    <div style="background: #E8F4F8; color: #1a3b5c; padding: 10px 12px; border-radius: 8px; margin-bottom: 8px; max-width: 70%; font-size: 13px;">
+                                        Logo and branding materials for my startup. Timeline is 2 weeks.
+                                    </div>
+                                </div>
+                                <div style="display: flex; justify-content: flex-end;">
+                                    <div style="background: #FFB81C; color: #1a3b5c; padding: 10px 12px; border-radius: 8px; max-width: 70%; font-size: 13px;">
+                                        Perfect! I can definitely deliver in 2 weeks. Let's discuss details.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style="display: flex; gap: 8px;">
+                                <input type="text" id="messageInput" placeholder="Type your message..." style="flex: 1; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px;">
+                                <button class="btn btn-primary" onclick="sendMessage()" style="padding: 12px 20px;">Send</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- REVIEWS TAB -->
+                <div id="reviewsTab" style="display: none;">
+                    <h2 style="color: #1a3b5c; margin-bottom: 20px;">Reviews & Ratings</h2>
+
+                    <div style="display: grid; grid-template-columns: 1fr 350px; gap: 20px;">
+                        <!-- Reviews List -->
+                        <div>
+                            <h3 style="color: #1a3b5c; font-size: 16px; font-weight: 600; margin-bottom: 16px;">Recent Reviews</h3>
+                            
+                            <div class="card">
+                                <div class="card-header">
+                                    <div class="card-avatar">M</div>
+                                    <div>
+                                        <div class="card-title">Maria Santos</div>
+                                        <div class="card-subtitle">Graphic Designer</div>
+                                    </div>
+                                </div>
+                                <div style="margin-bottom: 12px;">
+                                    <div style="color: #FFB81C; font-size: 14px; margin-bottom: 8px;">⭐⭐⭐⭐⭐ 5.0 Rating</div>
+                                    <div style="color: #666; font-size: 13px; line-height: 1.5;">
+                                        "Excellent work! Maria delivered a beautiful logo design that perfectly captured our brand vision. Very professional, responsive to feedback, and completed ahead of schedule. Highly recommended!"
+                                    </div>
+                                </div>
+                                <div style="color: #999; font-size: 12px;">Project: Logo Design • Completed 2 weeks ago</div>
+                            </div>
+
+                            <div class="card">
+                                <div class="card-header">
+                                    <div class="card-avatar">J</div>
+                                    <div>
+                                        <div class="card-title">Juan Dela Cruz</div>
+                                        <div class="card-subtitle">IT Support Specialist</div>
+                                    </div>
+                                </div>
+                                <div style="margin-bottom: 12px;">
+                                    <div style="color: #FFB81C; font-size: 14px; margin-bottom: 8px;">⭐⭐⭐⭐⭐ 4.8 Rating</div>
+                                    <div style="color: #666; font-size: 13px; line-height: 1.5;">
+                                        "Juan fixed our server issues quickly and efficiently. Great communication throughout the process. Would definitely hire again for technical work."
+                                    </div>
+                                </div>
+                                <div style="color: #999; font-size: 12px;">Project: Server Maintenance • Completed 3 weeks ago</div>
+                            </div>
+
+                            <div class="card">
+                                <div class="card-header">
+                                    <div class="card-avatar">S</div>
+                                    <div>
+                                        <div class="card-title">Sarah Johnson</div>
+                                        <div class="card-subtitle">Video Editor</div>
+                                    </div>
+                                </div>
+                                <div style="margin-bottom: 12px;">
+                                    <div style="color: #FFB81C; font-size: 14px; margin-bottom: 8px;">⭐⭐⭐⭐ 4.7 Rating</div>
+                                    <div style="color: #666; font-size: 13px; line-height: 1.5;">
+                                        "Sarah's video editing work was amazing. She understood our creative direction and delivered professional quality content. Very satisfied with the results."
+                                    </div>
+                                </div>
+                                <div style="color: #999; font-size: 12px;">Project: Video Editing • Completed 1 month ago</div>
+                            </div>
+                        </div>
+
+                        <!-- Leave Review Form -->
+                        <div style="background: white; border-radius: 8px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); height: fit-content;">
+                            <h3 style="color: #1a3b5c; font-size: 15px; font-weight: 600; margin-bottom: 16px;">Leave a Review</h3>
+                            
+                            <div class="form-group" style="margin-bottom: 16px;">
+                                <label>Select Provider</label>
+                                <select style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 13px;">
+                                    <option>Maria Santos</option>
+                                    <option>Juan Dela Cruz</option>
+                                    <option>Sarah Johnson</option>
+                                    <option>Alex Chen</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group" style="margin-bottom: 16px;">
+                                <label>Rating</label>
+                                <div style="display: flex; gap: 8px; font-size: 20px;">
+                                    <span class="star-rating" onclick="setRating(1)">☆</span>
+                                    <span class="star-rating" onclick="setRating(2)">☆</span>
+                                    <span class="star-rating" onclick="setRating(3)">☆</span>
+                                    <span class="star-rating" onclick="setRating(4)">☆</span>
+                                    <span class="star-rating" onclick="setRating(5)">☆</span>
+                                </div>
+                            </div>
+
+                            <div class="form-group" style="margin-bottom: 16px;">
+                                <label>Your Review</label>
+                                <textarea style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 13px; min-height: 100px; font-family: inherit;" placeholder="Share your experience..."></textarea>
+                            </div>
+
+                            <button class="btn btn-primary" style="width: 100%;" onclick="submitReview()">Submit Review</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROFILE TAB -->
+                <div id="profileTab" style="display: none;">
+                    <div class="profile-header">
+                        <div class="profile-avatar" id="userAvatar">U</div>
+                        <div class="profile-name" id="profileName">User Name</div>
+                        <div class="profile-role" id="profileRole">Service Provider</div>
+                        <div class="profile-stats">
+                            <div class="stat-item">
+                                <div class="stat-number" id="rating">4.8</div>
+                                <div>Rating</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number" id="completed">12</div>
+                                <div>Jobs Completed</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number" id="earned">₱8,500</div>
+                                <div>Earned</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">Your Skills</div>
+                        <div style="margin-top: 12px;" id="userSkills">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">Recent Reviews</div>
+                        <div style="margin-top: 12px;" id="userReviews">
+                            <p style="color: #999; font-size: 14px;">⭐⭐⭐⭐⭐ Great work! Fast and professional. - John D.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- POST TAB -->
+                <div id="postTab" style="display: none;">
+                    <div class="form-container">
+                        <h2 style="color: #1a3b5c; margin-bottom: 20px;" id="postTitle">Post Your Service</h2>
+                        
+                        <div class="form-group">
+                            <label>Service/Job Title</label>
+                            <input type="text" id="postTitle2" placeholder="e.g., Web Development, Graphic Design">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea id="postDesc" placeholder="Describe what you offer or what you need..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select id="postCategory">
+                                <option>IT Support</option>
+                                <option>Graphic Design</option>
+                                <option>Video Editing</option>
+                                <option>Tutoring</option>
+                                <option>Writing</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Budget / Hourly Rate</label>
+                            <input type="text" id="postBudget" placeholder="e.g., ₱500/hour or ₱5,000 project">
+                        </div>
+
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 20px;" onclick="submitPost()">Submit</button>
+                        <div class="success-message" id="successMsg">Posted successfully! ✓</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
